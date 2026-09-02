@@ -1,9 +1,9 @@
-# és'ilî — Product Requirements Document (Phase 1 MVP)
+# és'ilî — Product Requirements Document
 
 > **Author:** Renata Jiang (r.khiong)
-> **Created:** 2026-04-16 · **Last updated:** 2026-08-27
+> **Created:** 2026-04-16 · **Last updated:** 2026-09-02
 > **Status:** Active
-> **Version:** 0.6 (supersedes v0.5 / v0.4 / v0.3 / v0.2 / v0.1)
+> **Version:** 0.7 (supersedes v0.6 / v0.5 / v0.4 / v0.3 / v0.2 / v0.1)
 
 ---
 
@@ -371,6 +371,7 @@ Phase 2 adds: `approved → checked_in` + `checked_in_at` column.
 | **v0.4** | **2026-07-10** | RSVP-4/5 marked **Done** and their AC realigned to as-built: the **batch-only pivot (2026-06-09)** documented — per-row buttons removed; `registrations.name`, not `full_name`; **no pagination in MVP** (→ Phase 2). RSVP-6 **moved to Phase 2** (2026-07-07). Added the first-time-visitor persona, **G5**, and the visibility layer. Security model extended with the per-role grant lesson and the demo-user restrictive carve-out. Product docs moved into the repo; OQ-9/10/11 resolved |
 | **v0.5** | **2026-07-28** | **RSVP-7 realigned to Jira as Email Notifications**, superseding the v0.4 use of that key for the root landing — Jira is canonical for keys and this PRD follows it. Three trade-offs locked by the PM: single-event scope; no per-record resend, failures log-only (→ Phase 1.5); no `status` enum extension, send state carried by a nullable timestamp. Email removed from §2 Non-Goals and from the §8 backlog (SMS stays deferred). Added **G6**, **M5 — Notifications**, and `registrations.notified_at` to the §5 data model |
 | **v0.6** | **2026-08-27** | **No scope change.** Milestone table restated against what actually shipped: the read-only admin demo and the root landing are recorded as Tasks rather than user stories, correcting the earlier borrowing of the RSVP-7/8 keys. The root landing is marked shipped (2026-08-04) and tracked as RSVP-14. Seed dataset corrected to 4 rows. OQ-12 opened for the event-information source |
+| **v0.7** | **2026-09-02** | **No scope change.** RSVP-5 AC realigned to the as-built v9 status page (three-step timeline; the page it replaced shipped 2026-07-31, before the docs-ship-with-code rule of 2026-08-04). G2's success criterion rewritten from an unverifiable operator-speed target to the batch action's structural property. M4's two open items named by key (RSVP-16, RSVP-15). "(Phase 1 MVP)" dropped from the title — the document already carries M5, G6, and the Phase 1.5 / 2+ backlog |
 
 ---
 
