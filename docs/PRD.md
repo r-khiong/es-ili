@@ -309,7 +309,7 @@ Phase 2 adds: `approved → checked_in` + `checked_in_at` column.
 | M1 — Build | RSVP-3 and RSVP-4 started | ⚠️ Closed unfinished at 0 of 4 stories, 2026-05-20 |
 | M2 — Recovery | RSVP-3 ✅ (6/3, RLS hardened) · RSVP-4 ✅ (6/11) · RSVP-5 ✅ (7/7) · RSVP-6 ↪ Phase 2 (7/7) | ✅ Closed 2026-07-07 |
 | M3 — Ship | Netlify production deploy, public repository, README | ✅ Closed 2026-07-10 (`r-khiong-rsvp.netlify.app`) |
-| M4 — Visibility | Read-only admin demo ✅ (7/14) · root landing ✅ (8/4, RSVP-14) · docs in repo ✅ · brand system ✅ | 🔄 Admin console redesign and artifact-chain alignment remain |
+| M4 — Visibility | Read-only admin demo ✅ (7/14) · root landing ✅ (8/4, RSVP-14) · docs in repo ✅ · brand system ✅ | 🔄 Admin console rebuild (RSVP-16) and artifact-chain alignment (RSVP-15) remain |
 | M5 — Notifications | RSVP-7 email notifications | Not scheduled |
 
 > **M1 closed unfinished on purpose.** A pre-scheduled trip (5/23–5/31) interrupted it. Retroactively
