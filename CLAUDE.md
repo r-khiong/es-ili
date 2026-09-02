@@ -509,12 +509,14 @@ swapped. Stop and realign.
 |---|---|---|---|
 | `M0`–`M5` | Delivery milestones | `docs/PRD.md` §6 | Project |
 | `OQ-n` | Open question | `docs/PRD.md` §7 | Until resolved |
-| `DD-n` | Design decision | `docs/decision-log.md` | Permanent |
 | `Qn` / `En` | Decisions and exceptions inside a single plan file | That plan file | Ends with the plan |
 | `Bn` | Block (see §6.5) | The sub-task prompt that opened it | Ends with the Block |
 
 **Register a prefix here before introducing it.** An unregistered prefix counts as ad hoc numbering
 and must not be written into any document in this repo.
+
+`docs/decision-log.md` carries no prefix. Entries are identified by title and date, amendments by
+date alone; do not introduce a numbering scheme to reference them.
 
 ### 9.3 Story key discipline
 
