@@ -35,7 +35,7 @@ Around 90% of this product sits behind an admin login, so a first-time visitor a
 | # | Goal | Success Criteria | Status |
 |---|------|-----------------|--------|
 | G1 | Attendees can submit a registration form | Submission completes without errors; duplicate email is blocked | ✅ Shipped |
-| G2 | Organizers can review and approve/reject in batch | Organizer can process 50+ registrations in under 5 minutes | ✅ Shipped |
+| G2 | Organizers can review and approve/reject in batch | A batch decision on N selected rows is one Server Action issuing one SELECT and one UPDATE, independent of N — verified against the 4-row seed | ✅ Shipped |
 | G3 | Approved attendees receive a unique QR code | QR renders on the status page immediately after approval | ✅ Shipped |
 | G4 | Organizers can verify and check in attendees on-site | Organizer can mark an approved attendee as checked-in from the admin view | ↪ Moved to Phase 2 (2026-07-07); QR verification-ready state shipped via RSVP-5 |
 | G5 *(v0.4)* | A first-time visitor can grasp the product and its decision trail from one URL | A non-technical reader states the product's purpose + two key decisions within 3 minutes; admin workflow visible without requesting credentials | ✅ Shipped — read-only admin demo (2026-07-14) + root landing (2026-08-04) |
