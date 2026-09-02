@@ -83,7 +83,7 @@ The following versions and settings are locked. Do not propose alternatives.
 | Type | TypeScript | 5.9.3 | strict mode; `any` is banned |
 | Styling | Tailwind CSS | v4.2.4 | CSS-first: `@theme` plus CSS variables. There is no `tailwind.config.ts` |
 | Component | shadcn/ui | 3.x | CLI flags: `--template=next --preset=base-nova --base=radix`. **shadcn supplies the component base; design tokens come from the project brand system, see §8.6** |
-| Form | react-hook-form + zod + @hookform/resolvers | latest stable | Prefer the uncontrolled FormData pattern |
+| Form | react-hook-form + zod + @hookform/resolvers | react-hook-form and resolvers latest stable; **zod pinned to 3.x** (`^3.25.76`) | Prefer the uncontrolled FormData pattern. **Do not upgrade zod to v4** — incompatible with `@hookform/resolvers` v5; reasoning in `docs/decision-log.md` |
 | Auth + DB | Supabase | latest | Client uses the Publishable key (`NEXT_PUBLIC_SUPABASE_ANON_KEY`); server-side uses the Secret key |
 | Hosting | Netlify | - | git-linked auto deploy; production deploy is the only target (see §8.10) |
 | Package manager | pnpm | 10.33.0 | Do not use npm or yarn |
