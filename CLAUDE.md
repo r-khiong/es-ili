@@ -550,22 +550,20 @@ reporting rate of zero.
 
 ### 9.6 Jira issue and sprint deletion policy
 
-**Do not delete issues. Do not delete sprints.**
+**Do not delete issues.** A ticket that will not be built is closed with resolution `Won't Do`; the
+record stays on the board. Reason: Jira keys are immutable and non-recyclable, so deleting one creates
+a permanent gap. RSVP-12 is an existing gap whose content is no longer recoverable. Existing gaps are
+not backfilled and no placeholder tickets are created.
 
-- A ticket that will not be built is closed with resolution `Won't Do`. The record stays on the board.
-- An unfinished sprint is completed, with the unfinished items returning to the backlog.
-  **Do not delete it and do not extend its dates.** Extending the dates makes the burndown misreport
-  what actually happened.
+**A sprint that has been started is completed — never deleted, never re-dated.** Unfinished items
+return to the backlog. Reason: its burndown is the record of what actually happened. Extending the
+dates makes that record lie; deleting it removes the record.
 
-Reason: Jira keys are immutable and non-recyclable, so deleting one creates a permanent gap. RSVP-12
-is an existing gap whose content is no longer recoverable. Existing gaps are not backfilled and no
-placeholder tickets are created.
+**A sprint that was never started may be deleted.** It has no burndown, no velocity, and no history,
+so there is nothing for the rule above to protect. Sprint v6 was deleted on this basis.
 
-### 9.7 Credibility boundary
-
-- Only shipped functionality may appear in landing copy or in any external description of the product.
-- UI copy must not describe behavior that is not implemented (for example, "data resets daily").
-- No document, commit, or UI string may leave a reader with a false impression of the product's state.
+The board has run Kanban since 2026-09-02: no sprint container, one item in progress at a time. The
+reasoning is in `docs/decision-log.md`.
 
 ---
 
