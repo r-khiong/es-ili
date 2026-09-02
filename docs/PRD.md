@@ -140,16 +140,20 @@ Around 90% of this product sits behind an admin login, so a first-time visitor a
 
 > **As an** Attendee, **I want to** check my application status and receive a QR code after approval, **so that** I know whether I'm in and can check in on-site.
 
-**Acceptance Criteria**
+**Acceptance Criteria** *(realigned to as-built in v0.7 — the v9 rebuild of 2026-07-31 replaced the three-state page this section originally specified)*
 - Each attendee has a unique, persistent URL: `/status/{token}` (token = nanoid)
-- The page displays one of three attendee-facing states:
+- Dark single-column page. In every state the eyebrow reads `Registration submitted` and the heading `We've received your registration`; the decision is carried by the timeline, not the heading
+- A **save-link box** shows the status URL with a copy button
+- A **three-step timeline** — `Submitted → Reviewed → Approved` or `Submitted → Reviewed → Rejected` — each step a dot plus a label. `Submitted` carries the submission timestamp; `Reviewed` is a visual waypoint only and is never a stored value; unreached steps render muted with an em dash
 
-| State | Visual | Content |
-|-------|--------|---------|
-| Pending | Neutral (blue/gray) | "Application Received" · "Your application is under review" · name + submission time |
-| Approved | Positive (green) | "You're In!" · QR code shown prominently · "Screenshot or bookmark this page for check-in" |
-| Rejected | Muted (gray) | "Application Update" · "Unfortunately, your application was not approved this time" |
+| DB value | Timeline | Extra |
+|----------|----------|-------|
+| `pending` | `Submitted` done; `Reviewed` and the decision step unreached | — |
+| `approved` | All three done, final step **Approved** | QR code below the timeline with "Show this QR code at check-in" |
+| `rejected` | All three done, final step **Rejected** | — |
 
+- The DB value `pending` never reaches the screen; it renders as `Submitted`. Dot colours are the status tokens in CLAUDE.md §8.6
+- The event card closes the page
 - Status reflects the organizer's latest review (on load / refresh)
 - QR code is rendered client-side from the attendee's token — no static image
 - Mobile-responsive (primary access is mobile)
@@ -373,7 +377,7 @@ Phase 2 adds: `approved → checked_in` + `checked_in_at` column.
 ## 10. Appendix — Paste-ready Jira AC
 
 > Copy the block under each key into the Jira ticket's Acceptance Criteria field.
-> RSVP-3/5 blocks unchanged from v0.3 (shipped as specced). RSVP-4 updated to as-built. RSVP-6 parked in Phase 2 backlog.
+> RSVP-3 block unchanged from v0.3 (shipped as specced). RSVP-4 updated to as-built. RSVP-5 realigned to as-built in v0.7 (§4); its Jira ticket is closed and the AC accepted there is not rewritten. RSVP-6 parked in Phase 2 backlog.
 > RSVP-7 rewritten in v0.5 for the Email Notifications realignment — it is a **draft**, not yet reconciled with the Jira ticket.
 
 **RSVP-4 — Review & Batch Approval (as-built)**
