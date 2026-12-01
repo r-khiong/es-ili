@@ -2,7 +2,7 @@
 
 An event registration management system that turns manual, cross-party RSVP tracking into a single source of truth: attendees register and check their status through a private link; organizers review and manage the whole list in batches.
 
-**Live demo:** https://r-khiong-rsvp.netlify.app
+**Live demo:** https://r-khiong-esili.netlify.app
 
 > PM-led, AI-assisted. Scope definition, PRD, user stories, and acceptance criteria are authored PM-side; AI handles the implementation layer. Spec sign-off, acceptance, and deploy authorization stay with the PM — the decision boundary is documented in [`CLAUDE.md`](CLAUDE.md).
 
