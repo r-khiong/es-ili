@@ -426,8 +426,8 @@ not pick a side yourself.
 a common noun in body copy — the category word, never the product's name. The rationale sits in
 `docs/decision-log.md` under the brand entry; do not restate it here.
 
-The one exception is the Netlify subdomain `r-khiong-rsvp.netlify.app`, which stays as it is. That
-is a recorded decision, not an unfinished rename — see the comment in `lib/site.ts` before touching it.
+The Netlify subdomain follows the same rule: the site is `r-khiong-esili.netlify.app`. The former
+`r-khiong-rsvp.netlify.app` no longer resolves; no surface may print or encode it — see `lib/site.ts`.
 
 Logo asset usage is documented in the brand kit README. As built:
 
@@ -456,7 +456,7 @@ When you need the exact copy, read the implementation. Do not infer it from this
 
 ### 8.8 Deploy standards
 
-- The Netlify production URL resolves (`r-khiong-rsvp.netlify.app`)
+- The Netlify production URL resolves (`r-khiong-esili.netlify.app`)
 - The README is complete: problem, tech stack, live demo URL, local setup, roadmap, decision log
 - The repo is public
 - Demo data is seeded: `supabase/seed.sql`, 4 rows — 2 Submitted (`pending`) / 1 Approved / 1 Rejected.

@@ -4,11 +4,10 @@
 // to the live URL so nothing breaks if the env var is unset (NEXT_PUBLIC_* is
 // build-time inlined, so changing it requires a redeploy — see CLAUDE.md §8.10).
 //
-// The Netlify subdomain keeps the word "rsvp" while the product is called
-// és'ilî. That is a deliberate, recorded decision, not an unfinished rename:
-// renaming a Netlify site does not redirect its old URL, and this one has
-// already been distributed. Do not rename it. See docs/decision-log.md.
-const raw = process.env.NEXT_PUBLIC_SITE_URL ?? "https://r-khiong-rsvp.netlify.app";
+// The Netlify site was renamed from r-khiong-rsvp to r-khiong-esili. Netlify does
+// not redirect a renamed site's old URL (it returns Page not found), so no
+// surface may print or encode the old host. See docs/decision-log.md.
+const raw = process.env.NEXT_PUBLIC_SITE_URL ?? "https://r-khiong-esili.netlify.app";
 
 export const SITE_URL = raw;
 export const SITE_HOST = raw.replace(/^https?:\/\//, "");

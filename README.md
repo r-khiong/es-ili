@@ -2,7 +2,7 @@
 
 An event registration management system that turns manual, cross-party RSVP tracking into a single source of truth: attendees register and check their status through a private link; organizers review and manage the whole list in batches.
 
-**Live demo:** https://r-khiong-rsvp.netlify.app
+**Live demo:** https://r-khiong-esili.netlify.app
 
 | You want to… | Go to |
 |---|---|
