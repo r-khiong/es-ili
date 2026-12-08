@@ -6,7 +6,7 @@ An event registration management system that turns manual, cross-party RSVP trac
 
 | You want to… | Go to |
 |---|---|
-| See it running | [r-khiong-rsvp.netlify.app](https://r-khiong-rsvp.netlify.app) — `/register` for the attendee flow, `/admin/login` for the read-only admin demo |
+| See it running | [r-khiong-esili.netlify.app](https://r-khiong-esili.netlify.app) — `/register` for the attendee flow, `/admin/login` for the read-only admin demo |
 | Run it on your machine | [Run it locally](#run-it-locally), below |
 | Read the spec | [`docs/PRD.md`](docs/PRD.md) — problem, scope, user stories, acceptance criteria, milestones |
 | Understand why it is built this way | [`docs/decision-log.md`](docs/decision-log.md) — every product and technical decision with its trade-off |
