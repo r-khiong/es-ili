@@ -1,9 +1,9 @@
-# és'ilî — Product Requirements Document (Phase 1 MVP)
+# és'ilî — Product Requirements Document
 
 > **Author:** Renata Jiang (r.khiong)
-> **Created:** 2026-04-16 · **Last updated:** 2026-08-27
+> **Created:** 2026-04-16 · **Last updated:** 2026-09-02
 > **Status:** Active
-> **Version:** 0.6 (supersedes v0.5 / v0.4 / v0.3 / v0.2 / v0.1)
+> **Version:** 0.7 (supersedes v0.6 / v0.5 / v0.4 / v0.3 / v0.2 / v0.1)
 
 ---
 
@@ -35,7 +35,7 @@ Around 90% of this product sits behind an admin login, so a first-time visitor a
 | # | Goal | Success Criteria | Status |
 |---|------|-----------------|--------|
 | G1 | Attendees can submit a registration form | Submission completes without errors; duplicate email is blocked | ✅ Shipped |
-| G2 | Organizers can review and approve/reject in batch | Organizer can process 50+ registrations in under 5 minutes | ✅ Shipped |
+| G2 | Organizers can review and approve/reject in batch | A batch decision on N selected rows is one Server Action issuing one SELECT and one UPDATE, independent of N — verified against the 4-row seed | ✅ Shipped |
 | G3 | Approved attendees receive a unique QR code | QR renders on the status page immediately after approval | ✅ Shipped |
 | G4 | Organizers can verify and check in attendees on-site | Organizer can mark an approved attendee as checked-in from the admin view | ↪ Moved to Phase 2 (2026-07-07); QR verification-ready state shipped via RSVP-5 |
 | G5 *(v0.4)* | A first-time visitor can grasp the product and its decision trail from one URL | A non-technical reader states the product's purpose + two key decisions within 3 minutes; admin workflow visible without requesting credentials | ✅ Shipped — read-only admin demo (2026-07-14) + root landing (2026-08-04) |
@@ -140,16 +140,20 @@ Around 90% of this product sits behind an admin login, so a first-time visitor a
 
 > **As an** Attendee, **I want to** check my application status and receive a QR code after approval, **so that** I know whether I'm in and can check in on-site.
 
-**Acceptance Criteria**
+**Acceptance Criteria** *(realigned to as-built in v0.7 — the v9 rebuild of 2026-07-31 replaced the three-state page this section originally specified)*
 - Each attendee has a unique, persistent URL: `/status/{token}` (token = nanoid)
-- The page displays one of three attendee-facing states:
+- Dark single-column page. In every state the eyebrow reads `Registration submitted` and the heading `We've received your registration`; the decision is carried by the timeline, not the heading
+- A **save-link box** shows the status URL with a copy button
+- A **three-step timeline** — `Submitted → Reviewed → Approved` or `Submitted → Reviewed → Rejected` — each step a dot plus a label. `Submitted` carries the submission timestamp; `Reviewed` is a visual waypoint only and is never a stored value; unreached steps render muted with an em dash
 
-| State | Visual | Content |
-|-------|--------|---------|
-| Pending | Neutral (blue/gray) | "Application Received" · "Your application is under review" · name + submission time |
-| Approved | Positive (green) | "You're In!" · QR code shown prominently · "Screenshot or bookmark this page for check-in" |
-| Rejected | Muted (gray) | "Application Update" · "Unfortunately, your application was not approved this time" |
+| DB value | Timeline | Extra |
+|----------|----------|-------|
+| `pending` | `Submitted` done; `Reviewed` and the decision step unreached | — |
+| `approved` | All three done, final step **Approved** | QR code below the timeline with "Show this QR code at check-in" |
+| `rejected` | All three done, final step **Rejected** | — |
 
+- The DB value `pending` never reaches the screen; it renders as `Submitted`. Dot colours are the status tokens in CLAUDE.md §8.6
+- The event card closes the page
 - Status reflects the organizer's latest review (on load / refresh)
 - QR code is rendered client-side from the attendee's token — no static image
 - Mobile-responsive (primary access is mobile)
@@ -305,7 +309,7 @@ Phase 2 adds: `approved → checked_in` + `checked_in_at` column.
 | M1 — Build | RSVP-3 and RSVP-4 started | ⚠️ Closed unfinished at 0 of 4 stories, 2026-05-20 |
 | M2 — Recovery | RSVP-3 ✅ (6/3, RLS hardened) · RSVP-4 ✅ (6/11) · RSVP-5 ✅ (7/7) · RSVP-6 ↪ Phase 2 (7/7) | ✅ Closed 2026-07-07 |
 | M3 — Ship | Netlify production deploy, public repository, README | ✅ Closed 2026-07-10 (`r-khiong-rsvp.netlify.app`) |
-| M4 — Visibility | Read-only admin demo ✅ (7/14) · root landing ✅ (8/4, RSVP-14) · docs in repo ✅ · brand system ✅ | 🔄 Admin console redesign and artifact-chain alignment remain |
+| M4 — Visibility | Read-only admin demo ✅ (7/14) · root landing ✅ (8/4, RSVP-14) · docs in repo ✅ · brand system ✅ | 🔄 Admin console rebuild (RSVP-16) and artifact-chain alignment (RSVP-15) remain |
 | M5 — Notifications | RSVP-7 email notifications | Not scheduled |
 
 > **M1 closed unfinished on purpose.** A pre-scheduled trip (5/23–5/31) interrupted it. Retroactively
@@ -367,13 +371,14 @@ Phase 2 adds: `approved → checked_in` + `checked_in_at` column.
 | **v0.4** | **2026-07-10** | RSVP-4/5 marked **Done** and their AC realigned to as-built: the **batch-only pivot (2026-06-09)** documented — per-row buttons removed; `registrations.name`, not `full_name`; **no pagination in MVP** (→ Phase 2). RSVP-6 **moved to Phase 2** (2026-07-07). Added the first-time-visitor persona, **G5**, and the visibility layer. Security model extended with the per-role grant lesson and the demo-user restrictive carve-out. Product docs moved into the repo; OQ-9/10/11 resolved |
 | **v0.5** | **2026-07-28** | **RSVP-7 realigned to Jira as Email Notifications**, superseding the v0.4 use of that key for the root landing — Jira is canonical for keys and this PRD follows it. Three trade-offs locked by the PM: single-event scope; no per-record resend, failures log-only (→ Phase 1.5); no `status` enum extension, send state carried by a nullable timestamp. Email removed from §2 Non-Goals and from the §8 backlog (SMS stays deferred). Added **G6**, **M5 — Notifications**, and `registrations.notified_at` to the §5 data model |
 | **v0.6** | **2026-08-27** | **No scope change.** Milestone table restated against what actually shipped: the read-only admin demo and the root landing are recorded as Tasks rather than user stories, correcting the earlier borrowing of the RSVP-7/8 keys. The root landing is marked shipped (2026-08-04) and tracked as RSVP-14. Seed dataset corrected to 4 rows. OQ-12 opened for the event-information source |
+| **v0.7** | **2026-09-02** | **No scope change.** RSVP-5 AC realigned to the as-built v9 status page (three-step timeline; the page it replaced shipped 2026-07-31, before the docs-ship-with-code rule of 2026-08-04). G2's success criterion rewritten from an unverifiable operator-speed target to the batch action's structural property. M4's two open items named by key (RSVP-16, RSVP-15). "(Phase 1 MVP)" dropped from the title — the document already carries M5, G6, and the Phase 1.5 / 2+ backlog |
 
 ---
 
 ## 10. Appendix — Paste-ready Jira AC
 
 > Copy the block under each key into the Jira ticket's Acceptance Criteria field.
-> RSVP-3/5 blocks unchanged from v0.3 (shipped as specced). RSVP-4 updated to as-built. RSVP-6 parked in Phase 2 backlog.
+> RSVP-3 block unchanged from v0.3 (shipped as specced). RSVP-4 updated to as-built. RSVP-5 realigned to as-built in v0.7 (§4); its Jira ticket is closed and the AC accepted there is not rewritten. RSVP-6 parked in Phase 2 backlog.
 > RSVP-7 rewritten in v0.5 for the Email Notifications realignment — it is a **draft**, not yet reconciled with the Jira ticket.
 
 **RSVP-4 — Review & Batch Approval (as-built)**

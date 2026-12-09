@@ -83,7 +83,7 @@ The following versions and settings are locked. Do not propose alternatives.
 | Type | TypeScript | 5.9.3 | strict mode; `any` is banned |
 | Styling | Tailwind CSS | v4.2.4 | CSS-first: `@theme` plus CSS variables. There is no `tailwind.config.ts` |
 | Component | shadcn/ui | 3.x | CLI flags: `--template=next --preset=base-nova --base=radix`. **shadcn supplies the component base; design tokens come from the project brand system, see §8.6** |
-| Form | react-hook-form + zod + @hookform/resolvers | latest stable | Prefer the uncontrolled FormData pattern |
+| Form | react-hook-form + zod + @hookform/resolvers | react-hook-form and resolvers latest stable; **zod pinned to 3.x** (`^3.25.76`) | Prefer the uncontrolled FormData pattern. **Do not upgrade zod to v4** — incompatible with `@hookform/resolvers` v5; reasoning in `docs/decision-log.md` |
 | Auth + DB | Supabase | latest | Client uses the Publishable key (`NEXT_PUBLIC_SUPABASE_ANON_KEY`); server-side uses the Secret key |
 | Hosting | Netlify | - | git-linked auto deploy; production deploy is the only target (see §8.10) |
 | Package manager | pnpm | 10.33.0 | Do not use npm or yarn |
@@ -509,12 +509,14 @@ swapped. Stop and realign.
 |---|---|---|---|
 | `M0`–`M5` | Delivery milestones | `docs/PRD.md` §6 | Project |
 | `OQ-n` | Open question | `docs/PRD.md` §7 | Until resolved |
-| `DD-n` | Design decision | `docs/decision-log.md` | Permanent |
 | `Qn` / `En` | Decisions and exceptions inside a single plan file | That plan file | Ends with the plan |
 | `Bn` | Block (see §6.5) | The sub-task prompt that opened it | Ends with the Block |
 
 **Register a prefix here before introducing it.** An unregistered prefix counts as ad hoc numbering
 and must not be written into any document in this repo.
+
+`docs/decision-log.md` carries no prefix. Entries are identified by title and date, amendments by
+date alone; do not introduce a numbering scheme to reference them.
 
 ### 9.3 Story key discipline
 
@@ -550,16 +552,20 @@ reporting rate of zero.
 
 ### 9.6 Jira issue and sprint deletion policy
 
-**Do not delete issues. Do not delete sprints.**
+**Do not delete issues.** A ticket that will not be built is closed with resolution `Won't Do`; the
+record stays on the board. Reason: Jira keys are immutable and non-recyclable, so deleting one creates
+a permanent gap. RSVP-12 is an existing gap whose content is no longer recoverable. Existing gaps are
+not backfilled and no placeholder tickets are created.
 
-- A ticket that will not be built is closed with resolution `Won't Do`. The record stays on the board.
-- An unfinished sprint is completed, with the unfinished items returning to the backlog.
-  **Do not delete it and do not extend its dates.** Extending the dates makes the burndown misreport
-  what actually happened.
+**A sprint that has been started is completed — never deleted, never re-dated.** Unfinished items
+return to the backlog. Reason: its burndown is the record of what actually happened. Extending the
+dates makes that record lie; deleting it removes the record.
 
-Reason: Jira keys are immutable and non-recyclable, so deleting one creates a permanent gap. RSVP-12
-is an existing gap whose content is no longer recoverable. Existing gaps are not backfilled and no
-placeholder tickets are created.
+**A sprint that was never started may be deleted.** It has no burndown, no velocity, and no history,
+so there is nothing for the rule above to protect. Sprint v6 was deleted on this basis.
+
+The board has run Kanban since 2026-09-02: no sprint container, one item in progress at a time. The
+reasoning is in `docs/decision-log.md`.
 
 ### 9.7 Credibility boundary
 
