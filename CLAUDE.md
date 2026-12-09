@@ -567,6 +567,12 @@ so there is nothing for the rule above to protect. Sprint v6 was deleted on this
 The board has run Kanban since 2026-09-02: no sprint container, one item in progress at a time. The
 reasoning is in `docs/decision-log.md`.
 
+### 9.7 Credibility boundary
+
+- Only shipped functionality may appear in landing copy or in any external description of the product.
+- UI copy must not describe behavior that is not implemented (for example, "data resets daily").
+- No document, commit, or UI string may leave a reader with a false impression of the product's state.
+
 ---
 
 ## 10. Maintaining CLAUDE.md
